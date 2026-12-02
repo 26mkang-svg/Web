@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>📖 EReader</title>
+<title>EReader</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#4a7cff">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,7 +38,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#f4f4f6;color:#222;f
 #lib-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 40px;text-align:center;flex:1;}
 #lib-empty.hidden{display:none;}
 /* lib-list must not show when empty is visible */
-.empty-icon{font-size:50px;}
+.empty-icon{color:#c8c8c8;line-height:0;margin-bottom:6px;}
+.ic{display:inline-block;vertical-align:-3px;flex-shrink:0;pointer-events:none;}
+.nb .ic:first-child{margin-right:3px;}
+#btn-fold-all .ic{margin-right:4px;vertical-align:-2px;}
+.book-del .ic{display:block;}
+.sb-close .ic,.cfg-close .ic{display:block;}
+.fs-arrow .ic{vertical-align:-2px;}
+.fs-ico{margin-right:5px;vertical-align:-2px!important;}
 .empty-title{font-size:17px;font-weight:600;color:#333;}
 .empty-sub{font-size:13px;color:#aaa;line-height:1.7;}
 .empty-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
@@ -53,7 +60,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#f4f4f6;color:#222;f
 .folder-sep{padding:16px 2px 6px;font-size:11px;font-weight:600;color:#aaa;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
 .folder-sep::after{content:'';flex:1;height:1px;background:#e8e8e8;}
 .folder-sep{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
-.folder-sep .fs-arrow{display:inline-block;width:10px;font-size:10px;}
+.folder-sep .fs-arrow{display:inline-block;width:14px;line-height:0;}
 .folder-sep .fs-cnt{font-weight:400;opacity:.7;}
 #btn-fold-all{border:1px solid #e0e0e0;background:#fff;color:#666;border-radius:8px;padding:6px 10px;font-size:12px;flex-shrink:0;}
 body[data-theme=dark] #btn-fold-all{background:#181818;border-color:#333;color:#aaa;}
@@ -254,6 +261,44 @@ body[data-theme=dark] .book-prog-bar{background:#2a2a2a;}
 body[data-theme=dark] .recent-prog-outer{background:#2a2a2a;}
 body[data-theme=dark] #content-host{background:#141414;}
 body[data-theme=dark] .next-ch-btn{background:#4a7cff;}
+
+/* ══ BOOK DETAIL (책 상세 / 화 목록) ══ */
+#detail-screen{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:#f4f4f6;}
+#detail-screen.active{display:flex;}
+#d-nav{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #e8e8e8;}
+#d-nav-title{flex:1;font-size:14px;font-weight:600;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#d-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;padding-bottom:100px;}
+#d-head{display:flex;gap:16px;padding:18px 16px 16px;background:#fff;}
+#d-head .book-cover{width:104px;height:146px;font-size:30px;}
+.d-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;}
+.d-title{font-size:18px;font-weight:700;line-height:1.35;color:#222;word-break:break-word;}
+.d-stat{font-size:12px;color:#888;}
+.d-btns{display:flex;gap:6px;margin-top:auto;}
+.d-btns .book-action-btn{flex:none;padding:7px 11px;background:#f0f0f0;color:#555;}
+#d-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 10px;background:#fff;border-top:8px solid #f4f4f6;font-size:15px;font-weight:700;color:#222;}
+.d-tools{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:400;}
+.d-tools button{border:0;background:none;color:#aaa;font-size:13px;padding:4px 6px;cursor:pointer;font-family:inherit;}
+.d-tools button.on{color:#222;font-weight:700;}
+.d-tools .d-sep{color:#ddd;}
+.d-row{display:flex;align-items:center;gap:12px;padding:15px 16px;background:#fff;border-bottom:1px solid #f0f0f0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.d-row.read{background:#f3f3f3;color:#aaa;}
+.d-row .d-num{font-size:12px;min-width:32px;text-align:right;color:#bbb;flex-shrink:0;}
+.d-row .d-ttl{flex:1;font-size:15px;line-height:1.4;word-break:break-word;}
+.d-row .d-tag{font-size:11px;color:#4a7cff;font-weight:700;flex-shrink:0;}
+#d-bottom{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#f4f4f6;border-top:1px solid #e8e8e8;}
+#d-continue{width:100%;border:0;border-radius:12px;padding:13px 14px;background:#4a7cff;color:#fff;font-family:inherit;cursor:pointer;display:block;text-align:center;}
+#d-continue .d-c-main{font-size:17px;font-weight:700;}
+#d-continue .d-c-sub{font-size:12px;opacity:.9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body[data-theme=dark] #detail-screen{background:#111;}
+body[data-theme=dark] #d-nav,body[data-theme=dark] #d-head,body[data-theme=dark] #d-list-head{background:#181818;border-color:#2a2a2a;}
+body[data-theme=dark] #d-nav-title,body[data-theme=dark] .d-title,body[data-theme=dark] #d-list-head{color:#e8e8e8;}
+body[data-theme=dark] #d-list-head{border-top-color:#111;}
+body[data-theme=dark] .d-tools button.on{color:#e8e8e8;}
+body[data-theme=dark] .d-row{background:#181818;border-color:#242424;color:#ddd;}
+body[data-theme=dark] .d-row.read{background:#141414;color:#555;}
+body[data-theme=dark] .d-row .d-num{color:#555;}
+body[data-theme=dark] .d-btns .book-action-btn{background:#262626;color:#bbb;}
+body[data-theme=dark] #d-bottom{background:#111;border-color:#2a2a2a;}
 </style>
 </head>
 <body>
@@ -261,45 +306,66 @@ body[data-theme=dark] .next-ch-btn{background:#4a7cff;}
 <!-- ══ LIBRARY ══ -->
 <div id="library">
   <div id="lib-nav">
-    <h1>📚 내 서재</h1>
-    <button class="lib-nb" id="btn-add-file">📄 파일</button>
-    <button class="lib-nb" id="btn-add-folder">📁 폴더</button>
-    <button class="lib-nb" id="btn-link-folder" style="display:none">🔗 폴더 연결</button>
+    <h1>내 서재</h1>
+    <button class="lib-nb" id="btn-add-file">파일</button>
+    <button class="lib-nb" id="btn-add-folder">폴더</button>
+    <button class="lib-nb" id="btn-link-folder" style="display:none">폴더 연결</button>
     <input type="file" id="file-input-single" accept=".epub,.txt" multiple>
     <input type="file" id="file-input-folder" webkitdirectory>
   </div>
   <div id="relink-bar" style="display:none;padding:10px 14px;background:#fff6dd;color:#6b5200;font-size:13px;align-items:center;justify-content:space-between;gap:10px;">
-    <span>🔗 연결된 폴더 접근 권한이 필요해요</span>
+    <span>연결된 폴더 접근 권한이 필요해요</span>
     <button id="btn-relink" style="border:0;border-radius:8px;padding:7px 12px;background:#4a7cff;color:#fff;font-size:13px;font-weight:600;">허용하기</button>
   </div>
   <div id="lib-tabs">
-    <button class="lib-tab on" data-tab="library">📚 서재</button>
-    <button class="lib-tab" data-tab="recent">🕐 최근 기록</button>
+    <button class="lib-tab on" data-tab="library">서재</button>
+    <button class="lib-tab" data-tab="recent">최근 기록</button>
   </div>
   <div id="lib-bar">
     <input type="text" id="lib-search" placeholder="책 검색...">
-    <button id="btn-fold-all" title="폴더 모두 접기/펼치기">▾ 접기</button>
+    <button id="btn-fold-all" title="폴더 모두 접기/펼치기"><svg class="ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>접기</button>
     <span id="lib-count"></span>
   </div>
   <div id="lib-list"></div>
   <div id="recent-section">
     <div id="recent-list"></div>
     <div id="recent-empty" class="hidden">
-      <div class="empty-icon">🕐</div>
+      <div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
       <div class="empty-title" style="font-size:16px;font-weight:600;color:#333;">최근 읽은 책이 없습니다</div>
       <div class="empty-sub" style="font-size:13px;color:#aaa;line-height:1.7;">책을 열면 자동으로 기록됩니다</div>
     </div>
   </div>
   <div id="lib-empty">
-    <div class="empty-icon">📭</div>
+    <div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V18c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><line x1="12" y1="6" x2="12" y2="18.5"/></svg></div>
     <div class="empty-title">서재가 비어있습니다</div>
     <div class="empty-sub">EPUB · TXT 파일이나 폴더를<br>드래그하거나 버튼으로 추가하세요</div>
     <div class="empty-btns">
-      <button class="empty-btn" id="btn-add-file2">📄 파일 추가</button>
-      <button class="empty-btn sec" id="btn-add-folder2">📁 폴더 통째로</button>
+      <button class="empty-btn" id="btn-add-file2">파일 추가</button>
+      <button class="empty-btn sec" id="btn-add-folder2">폴더 통째로</button>
     </div>
   </div>
-  <div id="lib-drag"><div class="drag-msg">📂 여기에 놓으세요</div></div>
+  <div id="lib-drag"><div class="drag-msg">여기에 놓으세요</div></div>
+</div>
+
+<!-- ══ BOOK DETAIL ══ -->
+<div id="detail-screen">
+  <div id="d-nav">
+    <button class="nb" id="d-back"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>서재</button>
+    <div id="d-nav-title"></div>
+  </div>
+  <div id="d-scroll">
+    <div id="d-head"></div>
+    <div id="d-list-head">
+      <span id="d-count">전체</span>
+      <div class="d-tools">
+        <button id="d-jump">읽던 곳</button><span class="d-sep">|</span>
+        <button id="d-sort-desc">최신순</button><span class="d-sep">|</span>
+        <button id="d-sort-asc">1화부터</button>
+      </div>
+    </div>
+    <div id="d-list"></div>
+  </div>
+  <div id="d-bottom"><button id="d-continue"><div class="d-c-main">이어보기</div><div class="d-c-sub"></div></button></div>
 </div>
 
 <!-- ══ READER ══ -->
@@ -308,26 +374,26 @@ body[data-theme=dark] .next-ch-btn{background:#4a7cff;}
   <div id="content-host"></div>
 
   <div id="nav">
-    <button class="nb" id="btn-lib">← 서재</button>
-    <button class="nb" id="btn-sb">☰</button>
+    <button class="nb" id="btn-lib"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>목록</button>
+    <button class="nb" id="btn-sb" aria-label="목차"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     <div id="nav-title"></div>
     <span id="nav-ch"></span>
-    <button class="nb" id="btn-cfg">⚙</button>
+    <button class="nb" id="btn-cfg" aria-label="설정"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="12" r="2.4" fill="currentColor"/><circle cx="8" cy="18" r="2.4" fill="currentColor"/></svg></button>
   </div>
   <div id="bot">
     <div id="prog-wrap"><div id="prog-fill" style="width:0%"></div></div>
-    <button class="bot-btn" id="btn-prev" disabled>‹ 이전화</button>
+    <button class="bot-btn" id="btn-prev" disabled><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>이전화</button>
     <span id="bot-ch"></span>
     <span id="bot-pct">0%</span>
-    <button class="bot-btn" id="btn-next" disabled>다음화 ›</button>
+    <button class="bot-btn" id="btn-next" disabled>다음화<svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
   </div>
   <div id="sb-back"></div>
   <div id="sidebar">
-    <div class="sb-head">목차 <button class="sb-close" id="sb-close">✕</button></div>
+    <div class="sb-head">목차 <button class="sb-close" id="sb-close" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
     <div id="toc-list"></div>
   </div>
   <div id="cfg">
-    <div class="cfg-head">설정 <button class="cfg-close" id="cfg-close">✕</button></div>
+    <div class="cfg-head">설정 <button class="cfg-close" id="cfg-close" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
     <div class="cfg-sec">
       <span class="cfg-lbl">테마</span>
       <div class="cfg-btns">
@@ -361,6 +427,17 @@ body[data-theme=dark] .next-ch-btn{background:#4a7cff;}
 <div id="loading" class="on"><div class="spinner"></div><div class="loading-txt">로딩 중...</div></div>
 
 <script>
+const ICON = {
+  back: '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  right: '<svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+  down: '<svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+  menu: '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
+  sliders: '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="12" r="2.4" fill="currentColor"/><circle cx="8" cy="18" r="2.4" fill="currentColor"/></svg>',
+  close: '<svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+  folder: '<svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  clock: '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  book: '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V18c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><line x1="12" y1="6" x2="12" y2="18.5"/></svg>'
+};
 // ══════════════════════════════════════════════════════════
 //  CONFIG
 // ══════════════════════════════════════════════════════════
@@ -671,7 +748,7 @@ async function dbPut(book) {
     });
   } catch (e) {
     console.warn('dbPut failed', e);
-    if (!_dbWarned) { _dbWarned = true; notif('⚠ 저장 공간 부족 — 이 책은 다음에 다시 추가해야 할 수 있어요'); }
+    if (!_dbWarned) { _dbWarned = true; notif('저장 공간 부족 — 이 책은 다음에 다시 추가해야 할 수 있어요'); }
   }
 }
 async function dbDelete(id) {
@@ -770,7 +847,7 @@ async function scanAndIngest(dirHandle) {
       } else if (ext === 'epub') queueCover(book);
       LIBRARY.push(book); added++;
     });
-    document.getElementById('lib-count').textContent = `📂 불러오는 중… ${Math.min(i + 60, found.length)} / ${found.length}`;
+    document.getElementById('lib-count').textContent = `불러오는 중… ${Math.min(i + 60, found.length)} / ${found.length}`;
   }
   renderLibrary();
   return added;
@@ -803,7 +880,7 @@ if (CAN_LINK) {
       showLoading(true);
       const n = await scanAndIngest(h);
       showLoading(false);
-      notif(`🔗 연결됨 · ${n}권 추가`);
+      notif(`연결됨 · ${n}권 추가`);
     } catch (e) { showLoading(false); if (e && e.name !== 'AbortError') notif('오류: ' + e.message); }
   });
   document.getElementById('btn-relink').addEventListener('click', async () => {
@@ -877,7 +954,7 @@ function addFiles(files) {
     dbPut(book);
     if (ext === 'epub') extractCover(book).then(() => updateBookItem(book)).catch(() => {});
   });
-  if (added) notif(`✓ ${added}권 추가됨`);
+  if (added) notif(`${added}권 추가됨`);
   renderLibrary();
 }
 
@@ -1021,12 +1098,12 @@ function renderRecent() {
 
     const btns = document.createElement('div'); btns.className = 'recent-btns';
     const btnC = document.createElement('button');
-    btnC.className = 'recent-btn continue'; btnC.textContent = '▶ 이어보기';
+    btnC.className = 'recent-btn continue'; btnC.textContent = '이어보기';
     btnC.addEventListener('click', e => { e.stopPropagation(); openBook(id); });
     btns.appendChild(btnC);
     if (hasNext) {
       const btnN = document.createElement('button');
-      btnN.className = 'recent-btn next'; btnN.textContent = '다음화 ›';
+      btnN.className = 'recent-btn next'; btnN.textContent = '다음화';
       btnN.addEventListener('click', e => { e.stopPropagation(); openBookAtChapter(id, chIdx + 1); });
       btns.appendChild(btnN);
     }
@@ -1051,6 +1128,7 @@ async function openBookAtChapter(id, chIdx) {
     setLastBook(id);
     document.getElementById('nav-title').textContent = book.name;
     document.getElementById('library').classList.add('hidden');
+    closeDetail();
     document.getElementById('reader-screen').classList.add('active');
     renderToc();
     showChapter(Math.min(chIdx, chapters.length - 1));
@@ -1119,7 +1197,7 @@ function renderLibrary() {
   const searching = !!q; // 검색 중에는 접힌 폴더도 펼쳐서 보여줌
   const foldBtn = document.getElementById('btn-fold-all');
   const allFolded = _visibleFolderKeys.length > 0 && _visibleFolderKeys.every(k => collapsedFolders.has(k));
-  foldBtn.textContent = allFolded ? '▸ 펼치기' : '▾ 접기';
+  foldBtn.innerHTML = (allFolded ? ICON.right : ICON.down) + (allFolded ? '펼치기' : '접기');
   foldBtn.style.display = _visibleFolderKeys.length ? '' : 'none';
   keys.forEach(key => {
     let folded = false;
@@ -1127,7 +1205,7 @@ function renderLibrary() {
       folded = !searching && collapsedFolders.has(key);
       const sep = document.createElement('div');
       sep.className = 'folder-sep';
-      sep.innerHTML = `<span class="fs-arrow">${folded ? '▸' : '▾'}</span><span>📁 ${esc(key)}</span><span class="fs-cnt">${groups[key].length}</span>`;
+      sep.innerHTML = `<span class="fs-arrow">${folded ? ICON.right : ICON.down}</span><span>${ICON.folder.replace('class="ic"','class="ic fs-ico"')}${esc(key)}</span><span class="fs-cnt">${groups[key].length}</span>`;
       sep.addEventListener('click', () => {
         if (searching) return;
         collapsedFolders.has(key) ? collapsedFolders.delete(key) : collapsedFolders.add(key);
@@ -1175,12 +1253,12 @@ function renderLibrary() {
       if (bProg) {
         const actionBtns = document.createElement('div'); actionBtns.className = 'book-action-btns';
         const btnC = document.createElement('button');
-        btnC.className = 'book-action-btn continue'; btnC.textContent = '▶ 이어보기';
+        btnC.className = 'book-action-btn continue'; btnC.textContent = '이어보기';
         btnC.addEventListener('click', e => { e.stopPropagation(); openBook(b.id); });
         actionBtns.appendChild(btnC);
         if (hasNextCh) {
           const btnN = document.createElement('button');
-          btnN.className = 'book-action-btn next'; btnN.textContent = '다음화 ›';
+          btnN.className = 'book-action-btn next'; btnN.textContent = '다음화';
           btnN.addEventListener('click', e => { e.stopPropagation(); openBookAtChapter(b.id, bChIdx + 1); });
           actionBtns.appendChild(btnN);
         }
@@ -1188,11 +1266,11 @@ function renderLibrary() {
       }
 
       const delEl = document.createElement('button');
-      delEl.className = 'book-del'; delEl.title = '삭제'; delEl.textContent = '✕';
+      delEl.className = 'book-del'; delEl.title = '삭제'; delEl.innerHTML = ICON.close;
       delEl.addEventListener('click', e => { e.stopPropagation(); removeBook(b.id); });
 
       el.appendChild(coverEl); el.appendChild(infoEl); el.appendChild(delEl);
-      el.addEventListener('click', () => openBook(b.id));
+      el.addEventListener('click', () => openDetail(b.id));
       frag.appendChild(el);
     });
   });
@@ -1216,6 +1294,7 @@ async function openBook(id) {
     setLastBook(id);
     document.getElementById('nav-title').textContent = book.name;
     document.getElementById('library').classList.add('hidden');
+    closeDetail();
     document.getElementById('reader-screen').classList.add('active');
     renderToc();
     // Restore last reading position
@@ -1230,7 +1309,7 @@ async function openBook(id) {
           lastScrollY = contentHost.scrollTop;
         });
       }
-      if (prog.ch > 0) notif(`📖 ${prog.ch + 1}화에서 이어 읽기`);
+      if (prog.ch > 0) notif(`${prog.ch + 1}화에서 이어 읽기`);
     } else {
       showChapter(0);
     }
@@ -1379,6 +1458,7 @@ function txtHtml(lines) {
 function showChapter(idx) {
   if (idx < 0 || idx >= chapters.length) return;
   curCh = idx;
+  if (curBookId) markRead(curBookId, idx);
   const ch = chapters[idx], total = chapters.length;
 
   // 1. Scroll host to top immediately
@@ -1398,7 +1478,7 @@ function showChapter(idx) {
     wrap.className = 'next-ch-wrap';
     wrap.innerHTML = `
       <div class="next-ch-line"></div>
-      <button class="next-ch-btn">다음화 →</button>
+      <button class="next-ch-btn">다음화</button>
       <div class="next-ch-label">${esc(nextTitle)}</div>`;
     wrap.querySelector('.next-ch-btn').addEventListener('click', () => showChapter(idx + 1));
     chapterBody.appendChild(wrap);
@@ -1438,9 +1518,12 @@ function renderToc() {
 //  CONTROLS
 // ══════════════════════════════════════════════════════════
 document.getElementById('btn-lib').addEventListener('click', () => {
-  setLastBook(null); // 서재로 나가면 다음 실행 때도 서재에서 시작
+  flushProgress();
+  setLastBook(null); // 목록으로 나가면 다음 실행 때도 서재에서 시작
   document.getElementById('reader-screen').classList.remove('active');
   document.getElementById('library').classList.remove('hidden');
+  if (curBookId) showDetail(curBookId, true);
+  renderLibrary();
 });
 document.getElementById('btn-prev').addEventListener('click', () => { if (curCh > 0) showChapter(curCh - 1); });
 document.getElementById('btn-next').addEventListener('click', () => { if (curCh + 1 < chapters.length) showChapter(curCh + 1); });
@@ -1458,6 +1541,135 @@ document.getElementById('sb-close').addEventListener('click', closeSidebar);
 document.getElementById('sb-back').addEventListener('click', closeSidebar);
 document.getElementById('btn-cfg').addEventListener('click', () => document.getElementById('cfg').classList.toggle('open'));
 document.getElementById('cfg-close').addEventListener('click', () => document.getElementById('cfg').classList.remove('open'));
+
+// ══════════════════════════════════════════════════════════
+//  읽은 화 기록 (회색 처리용)
+// ══════════════════════════════════════════════════════════
+function loadReadMap() { try { return JSON.parse(localStorage.getItem('erv5_read') || '{}'); } catch (e) { return {}; } }
+function getReadSet(id) {
+  const m = loadReadMap();
+  if (m[id]) return new Set(m[id]);
+  // 예전에 읽던 책: 읽던 화까지는 읽은 것으로 취급
+  const s = new Set(), p = loadProgress(id);
+  if (p) for (let i = 0; i <= p.ch; i++) s.add(i);
+  return s;
+}
+function markRead(id, idx) {
+  try {
+    const m = loadReadMap();
+    const s = m[id] ? new Set(m[id]) : getReadSet(id);
+    if (m[id] && s.has(idx)) return;
+    s.add(idx);
+    m[id] = [...s].sort((a, b) => a - b);
+    localStorage.setItem('erv5_read', JSON.stringify(m));
+  } catch (e) {}
+}
+
+// ══════════════════════════════════════════════════════════
+//  BOOK DETAIL — 표지/정보 + 화 목록 + 이어보기
+// ══════════════════════════════════════════════════════════
+let detailBookId = null;
+let detailAsc = (() => { try { return localStorage.getItem('erv5_dsort') !== 'desc'; } catch (e) { return true; } })();
+
+async function openDetail(id) {
+  const book = LIBRARY.find(b => b.id === id); if (!book) return;
+  showLoading(true);
+  try {
+    if (!book.chapters) {
+      if (book.ext === 'epub') await parseEpub(book); else await parseTxt(book);
+    }
+    showDetail(id, true);
+    showLoading(false);
+    renderLibrary(); // 화 수 표시 갱신
+  } catch (err) { showLoading(false); notif('오류: ' + err.message); console.error(err); }
+}
+function closeDetail() { document.getElementById('detail-screen').classList.remove('active'); }
+function showDetail(id, jump) {
+  detailBookId = id;
+  renderDetail();
+  document.getElementById('detail-screen').classList.add('active');
+  if (jump) jumpToCurrent();
+}
+function jumpToCurrent() {
+  const book = LIBRARY.find(b => b.id === detailBookId); if (!book) return;
+  const prog = loadProgress(book.id);
+  const sc = document.getElementById('d-scroll');
+  if (!prog) { sc.scrollTop = 0; return; }
+  const row = document.querySelector('#d-list .d-row[data-i="' + prog.ch + '"]');
+  if (row) sc.scrollTop = Math.max(0, row.offsetTop - sc.clientHeight / 2 + row.offsetHeight / 2);
+}
+function renderDetail() {
+  const book = LIBRARY.find(b => b.id === detailBookId);
+  if (!book || !book.chapters) return;
+  const chs = book.chapters, total = chs.length;
+  const prog = loadProgress(book.id);
+  const curIdx = (prog && prog.ch < total) ? prog.ch : -1;
+  const read = getReadSet(book.id);
+  let readCount = 0; read.forEach(i => { if (i < total) readCount++; });
+  const pct = curIdx >= 0 ? Math.round(((curIdx + (prog.pct || 0) / 100) / total) * 100) : 0;
+
+  document.getElementById('d-nav-title').textContent = book.name;
+
+  // 머리: 표지 + 정보
+  const head = document.getElementById('d-head'); head.innerHTML = '';
+  const cover = document.createElement('div');
+  cover.className = 'book-cover' + (book.ext === 'txt' ? ' txt' : '');
+  if (book.coverUrl) { const img = document.createElement('img'); img.src = book.coverUrl; img.alt = '표지'; cover.appendChild(img); }
+  else cover.textContent = book.ext === 'epub' ? 'E' : 'T';
+  const info = document.createElement('div'); info.className = 'd-info';
+  info.innerHTML = `
+    <div class="d-title">${esc(book.name)}</div>
+    <div class="book-meta"><span class="book-badge ${book.ext === 'txt' ? 'txt' : ''}">${book.ext.toUpperCase()}</span>${book.folder ? `<span>${esc(book.folder)}</span>` : ''}</div>
+    <div class="d-stat">총 ${total}화 · 읽은 화 ${readCount}</div>
+    ${curIdx >= 0 ? `<div class="book-progress"><div class="book-prog-bar"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-prog-txt">${curIdx + 1}화까지 · ${pct}%</div></div>` : ''}
+    <div class="d-btns"><button class="book-action-btn" id="d-restart">처음부터</button><button class="book-action-btn" id="d-reset">읽음 초기화</button></div>`;
+  head.appendChild(cover); head.appendChild(info);
+  document.getElementById('d-restart').onclick = () => openBookAtChapter(book.id, 0);
+  document.getElementById('d-reset').onclick = () => {
+    if (!confirm('이 책의 읽음 표시를 모두 지울까요? (읽던 위치는 유지돼요)')) return;
+    const m = loadReadMap(); m[book.id] = curIdx >= 0 ? [curIdx] : [];
+    try { localStorage.setItem('erv5_read', JSON.stringify(m)); } catch (e) {}
+    renderDetail();
+  };
+
+  // 목록
+  document.getElementById('d-count').textContent = `전체 ${total}화`;
+  document.getElementById('d-sort-asc').classList.toggle('on', detailAsc);
+  document.getElementById('d-sort-desc').classList.toggle('on', !detailAsc);
+  const list = document.getElementById('d-list');
+  const frag = document.createDocumentFragment();
+  const order = chs.map((_, i) => i); if (!detailAsc) order.reverse();
+  order.forEach(i => {
+    const row = document.createElement('div');
+    row.className = 'd-row' + (read.has(i) ? ' read' : '');
+    row.dataset.i = i;
+    row.innerHTML = `<span class="d-num">${i + 1}</span><span class="d-ttl">${esc(chs[i].title)}</span>${i === curIdx ? '<span class="d-tag">읽던 중</span>' : ''}`;
+    frag.appendChild(row);
+  });
+  list.innerHTML = ''; list.appendChild(frag);
+
+  // 하단 이어보기 버튼
+  const cont = document.getElementById('d-continue');
+  cont.querySelector('.d-c-main').textContent = curIdx >= 0 ? '이어보기' : '첫화부터 읽기';
+  cont.querySelector('.d-c-sub').textContent = curIdx >= 0 ? chs[curIdx].title : chs[0].title;
+}
+document.getElementById('d-list').addEventListener('click', e => {
+  const row = e.target.closest('.d-row'); if (!row) return;
+  openBookAtChapter(detailBookId, parseInt(row.dataset.i, 10));
+});
+document.getElementById('d-continue').addEventListener('click', () => {
+  const prog = loadProgress(detailBookId);
+  prog ? openBook(detailBookId) : openBookAtChapter(detailBookId, 0);
+});
+document.getElementById('d-back').addEventListener('click', closeDetail);
+document.getElementById('d-jump').addEventListener('click', jumpToCurrent);
+function setDetailSort(asc) {
+  detailAsc = asc;
+  try { localStorage.setItem('erv5_dsort', asc ? 'asc' : 'desc'); } catch (e) {}
+  renderDetail();
+}
+document.getElementById('d-sort-asc').addEventListener('click', () => setDetailSort(true));
+document.getElementById('d-sort-desc').addEventListener('click', () => setDetailSort(false));
 
 // ══════════════════════════════════════════════════════════
 //  앱 종료/백그라운드 전환 시 읽던 위치 즉시 저장
